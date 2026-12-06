@@ -1,0 +1,2 @@
+import fs from 'node:fs';
+const env=process.env;const cfg={ga4:env.PUBLIC_GA4_ID||'',signupEndpoint:env.PUBLIC_SIGNUP_ENDPOINT||((env.BREVO_API_KEY&&env.BREVO_LIST_ID&&env.BREVO_DOI_TEMPLATE_ID)?'/api/subscribe':''),contactEndpoint:env.PUBLIC_CONTACT_ENDPOINT||'',instagram:env.PUBLIC_INSTAGRAM_URL||'',facebook:env.PUBLIC_FACEBOOK_URL||''};fs.writeFileSync('public/site-config.js','window.IRONSTAG_CONFIG = '+JSON.stringify(cfg).replace(/</g,'\\u003c')+';\n');
